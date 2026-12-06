@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title|default('Dashboard') }} · {{ project_name }}</title>
+  <meta name="description" content="WINDMETRICS engineering research dashboard for wind turbine power curve deviation analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('main.dashboard') }}">
+        <span class="brand-mark">W</span>
+        <span><strong>WIND</strong>METRICS<small>engineering research</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        {% if is_authenticated %}
+          <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}"><span>◈</span> Dashboard</a>
+          <a class="nav-link {% if active_page == 'results' %}active{% endif %}" href="{{ url_for('main.results') }}"><span>▣</span> Results &amp; discussion</a>
+          <a class="nav-link {% if active_page == 'methodology' %}active{% endif %}" href="{{ url_for('main.methodology') }}"><span>⌁</span> Methodology</a>
+        {% endif %}
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><small>DATA SOURCE</small><br><strong>T1.csv · 2018</strong></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>RESEARCH / {{ topic_id }}</span><span class="crumb-divider">/</span><strong>{{ title|default('Dashboard')|upper }}</strong></div>
+        {% if is_authenticated %}
+          <div class="student-chip"><span class="avatar">CB</span><span>{{ current_user.email }}<small>{{ student_id }}</small></span><form method="post" action="{{ url_for('auth.logout') }}" class="logout-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-button" type="submit">Sign out</button></form></div>
+        {% else %}
+          <a class="button button-light" href="{{ url_for('auth.signin') }}">Sign in</a>
+        {% endif %}
+      </header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer class="footer">{{ project_name }} · {{ topic_id }} · Statistical analysis of wind turbine power curve deviation using SCADA data</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

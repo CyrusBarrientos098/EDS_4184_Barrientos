@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set title = "Sign in" %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+  <div class="auth-card animated-card">
+    <div class="auth-logo">W</div><p class="eyebrow">SECURE RESEARCH WORKSPACE</p><h1>Welcome back</h1><p class="auth-subtitle">Sign in to access the protected WINDMETRICS analysis.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <label>{{ form.email.label }}{{ form.email(placeholder="you@example.com", autocomplete="email") }}</label>
+      {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      <label>{{ form.password.label }}{{ form.password(placeholder="Your password", autocomplete="current-password") }}</label>
+      {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      {{ form.submit(class="button button-primary auth-submit") }}
+    </form>
+    <p class="auth-switch">New to WINDMETRICS? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

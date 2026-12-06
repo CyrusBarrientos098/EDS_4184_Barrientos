@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set title = "Signed out" %}
+{% block content %}
+<section class="logout-page">
+  <div class="logout-check"><span>✓</span></div><p class="eyebrow">SESSION ENDED</p><h1>You’re safely signed out</h1><p>Your WINDMETRICS session has ended. Sign in again when you are ready to continue the research analysis.</p><a class="button button-primary" href="{{ url_for('auth.signin') }}">Return to sign in</a>
+</section>
+{% endblock %}

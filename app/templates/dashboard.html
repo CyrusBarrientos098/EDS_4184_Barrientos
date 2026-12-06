@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% set title = "Performance dashboard" %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">WIND TURBINE PERFORMANCE / SCADA ANALYSIS</p>
+    <h1>Performance dashboard</h1>
+    <p class="lede">Explore the gap between measured active power and the theoretical power curve for the selected observation window.</p>
+  </div>
+  <a class="button button-light" href="{{ url_for('main.export_csv', **request.args) }}">↧ Export processed CSV</a>
+</section>
+
+<section class="filter-panel" aria-label="Data filters">
+  <div class="filter-title"><span class="filter-icon">⌕</span><div><strong>Filter observations</strong><small>All charts and metrics update for the selected range</small></div></div>
+  <form class="filter-form" method="post" action="{{ url_for('main.run_analysis') }}">
+    {{ filter_form.hidden_tag() }}
+    <label>From date<input type="date" name="start_date" value="{{ filters.start_date.strftime('%Y-%m-%d') if filters.start_date else '' }}" min="{{ filter_options.min_date }}" max="{{ filter_options.max_date }}"></label>
+    <label>To date<input type="date" name="end_date" value="{{ filters.end_date.strftime('%Y-%m-%d') if filters.end_date else '' }}" min="{{ filter_options.min_date }}" max="{{ filter_options.max_date }}"></label>
+    <label>Min wind speed <span class="unit">m/s</span><input type="number" name="min_speed" value="{{ filters.min_speed if filters.min_speed is not none else '' }}" min="0" max="{{ filter_options.max_speed }}" step="0.1" placeholder="{{ filter_options.min_speed }}"></label>
+    <label>Max wind speed <span class="unit">m/s</span><input type="number" name="max_speed" value="{{ filters.max_speed if filters.max_speed is not none else '' }}" min="0" max="{{ filter_options.max_speed }}" step="0.1" placeholder="{{ filter_options.max_speed }}"></label>
+    <button class="button button-primary" type="submit">↻ Run analysis</button>
+    <a class="reset-link" href="{{ url_for('main.dashboard') }}">Reset</a>
+  </form>
+</section>
+
+<div class="notice"><span>i</span><div><strong>Power deviation</strong> is calculated as <code>actual active power − theoretical power</code>. Negative values indicate measured output below the theoretical curve for that observation.</div></div>
+
+<section class="metric-grid">
+  <div class="metric-card"><span class="metric-label">OBSERVATIONS</span><strong>{{ '{:,}'.format(metrics.observations) }}</strong><small>records in selection</small></div>
+  <div class="metric-card teal"><span class="metric-label">MEAN ACTUAL POWER</span><strong>{{ '%.1f'|format(metrics.actual_mean) if metrics.actual_mean is not none else '—' }} <em>kW</em></strong><small>measured active power</small></div>
+  <div class="metric-card amber"><span class="metric-label">MEAN THEORETICAL POWER</span><strong>{{ '%.1f'|format(metrics.theoretical_mean) if metrics.theoretical_mean is not none else '—' }} <em>kW</em></strong><small>reference curve output</small></div>
+  <div class="metric-card purple"><span class="metric-label">MEAN DEVIATION</span><strong>{{ '%+.1f'|format(metrics.deviation_mean) if metrics.deviation_mean is not none else '—' }} <em>kW</em></strong><small>actual − theoretical</small></div>
+  <div class="metric-card blue"><span class="metric-label">MEAN ABS. % DEVIATION</span><strong>{{ '%.1f'|format(metrics.mape) if metrics.mape is not none else '—' }}<em>%</em></strong><small>zero-theoretical rows excluded</small></div>
+</section>
+
+<section class="chart-grid">
+  <article class="chart-card chart-wide"><div class="chart-head"><div><span class="chart-index">01</span><h2>Actual versus theoretical power</h2></div><span class="chart-note">{{ '{:,}'.format(frame|length) }} selected rows</span></div><div class="plot" data-chart='{{ charts.actual_theoretical|safe }}'></div></article>
+  <article class="chart-card"><div class="chart-head"><div><span class="chart-index">02</span><h2>Wind speed versus actual power</h2></div></div><div class="plot" data-chart='{{ charts.speed_power|safe }}'></div></article>
+  <article class="chart-card"><div class="chart-head"><div><span class="chart-index">03</span><h2>Deviation distribution</h2></div></div><div class="plot" data-chart='{{ charts.deviation_distribution|safe }}'></div></article>
+  <article class="chart-card"><div class="chart-head"><div><span class="chart-index">04</span><h2>Deviation by wind-speed range</h2></div></div><div class="plot" data-chart='{{ charts.deviation_ranges|safe }}'></div></article>
+  <article class="chart-card"><div class="chart-head"><div><span class="chart-index">05</span><h2>Direction and power performance</h2></div><span class="chart-note">16 sectors</span></div><div class="plot" data-chart='{{ charts.direction_power|safe }}'></div></article>
+</section>
+
+<section class="animation-grid">
+  <article class="chart-card"><div class="chart-head"><div><span class="chart-index">A1</span><h2>Playable power comparison</h2></div><span class="chart-note">Play / Pause</span></div><div class="plot animation-plot" data-chart='{{ animations.power_over_time|safe }}'></div><a class="animation-download" href="{{ url_for('main.animation_download', animation_name='power_over_time', **request.args) }}">Download self-contained HTML ↗</a></article>
+  <article class="chart-card"><div class="chart-head"><div><span class="chart-index">A2</span><h2>Playable speed/power growth</h2></div><span class="chart-note">Play / Pause</span></div><div class="plot animation-plot" data-chart='{{ animations.speed_power_growth|safe }}'></div><a class="animation-download" href="{{ url_for('main.animation_download', animation_name='speed_power_growth', **request.args) }}">Download self-contained HTML ↗</a></article>
+</section>
+
+<section class="export-section">
+  <div><p class="eyebrow">REPRODUCIBLE OUTPUTS</p><h2>Download graphs and animations</h2><p>These protected downloads are generated from the current filtered observations. Animations include Play/Pause controls and embed Plotly for offline viewing.</p></div>
+  <div class="download-groups"><div><strong>Static graphs</strong><span><a href="{{ url_for('main.static_download', chart_name='actual_vs_theoretical', file_format='png', **request.args) }}">PNG · Power comparison</a><a href="{{ url_for('main.static_download', chart_name='wind_speed_power', file_format='png', **request.args) }}">PNG · Wind speed/power</a><a href="{{ url_for('main.static_download', chart_name='deviation_distribution', file_format='pdf', **request.args) }}">PDF · Deviation distribution</a></span></div><div><strong>Playable animations</strong><span><a href="{{ url_for('main.animation_download', animation_name='power_over_time', **request.args) }}">HTML · Power over time</a><a href="{{ url_for('main.animation_download', animation_name='speed_power_growth', **request.args) }}">HTML · Speed/power growth</a></span></div></div>
+</section>
+{% endblock %}
