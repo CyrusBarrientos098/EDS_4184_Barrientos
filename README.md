@@ -1,214 +1,334 @@
 # WINDMETRICS
+### Statistical Analysis of Wind Turbine Power Curve Deviation Using SCADA Data
 
-WINDMETRICS is a Flask-based research dashboard for **Statistical Analysis of Wind Turbine Power Curve Deviation Using SCADA Data**.
+**Computer Programming 1 – Final Project**
 
-**Student:** CYRUS JUSTINE BARRIENTOS  
-**Student ID:** TUPM-26-4184  
-**Research Topic ID:** REN-01
+| Project Information | Details |
+|---|---|
+| Student | CYRUS JUSTINE BARRIENTOS |
+| Student ID | TUPM-26-4184 |
+| Research Pillar | Pillar 4 – Renewable Energy Systems |
+| Research Concept | 01 – Power Curve Deviation |
+| Topic ID | REN-01 |
+| Programming Language | Python |
+| Framework | Flask |
+| Database | SQLite |
 
-## Project Overview
+---
 
-This project analyzes the relationship between actual wind turbine power output and the theoretical power curve using SCADA measurements. It provides statistical summaries, data cleaning, filtering, visualizations, and downloadable analysis results through a web-based dashboard.
+## 1. Project Overview
 
-## Dataset Information
+WINDMETRICS is a web-based research application developed to analyze wind turbine performance using Supervisory Control and Data Acquisition (SCADA) data.
 
-**Dataset:** Wind Turbine SCADA Dataset  
-**Source:** [Kaggle – Wind Turbine SCADA Dataset](https://www.kaggle.com/datasets/berkerisen/wind-turbine-scada-dataset)  
-**File used:** `T1.csv`  
-**Observation period:** January–December 2018  
-**Sampling interval:** Approximately 10 minutes
+The application compares actual wind turbine power output with the theoretical power curve to identify and examine deviations under different wind speed conditions. It also provides statistical summaries, data cleaning information, visualizations, and downloadable analysis results.
 
-### Dataset License and Distribution
+The project uses Python, Flask, Pandas, NumPy, Plotly, and SQLite to provide an interactive platform for exploring wind turbine performance.
 
-The dataset's redistribution license has not been clearly established. The original CSV is therefore excluded from this GitHub repository. Users must obtain the dataset from its original source and confirm the applicable terms before redistributing it.
+## 2. Dataset Information
 
-After obtaining the file, place it in:
+The project uses the Wind Turbine SCADA Dataset available on Kaggle.
 
-`data/raw/T1.csv`
+**Dataset Source:** [Wind Turbine SCADA Dataset – Kaggle](https://www.kaggle.com/datasets/berkerisen/wind-turbine-scada-dataset)
 
-### Variables
+| Information | Description |
+|---|---|
+| Dataset File | `T1.csv` |
+| Data Period | January–December 2018 |
+| Number of Records | Approximately 50,530 |
+| Sampling Interval | Approximately 10 minutes |
+| Data Type | Wind turbine SCADA data |
+| Turbine Identifier | Not available in the dataset |
 
-| Variable | Description | Original unit/format |
-|---|---|---|
-| Date/Time | Timestamp of each observation | Date and time |
-| LV ActivePower (kW) | Actual turbine power output | kW |
-| Wind Speed (m/s) | Measured wind speed | m/s |
-| Theoretical_Power_Curve (KWh) | Theoretical power curve value | KWh, as labeled in the source |
-| Wind Direction (°) | Wind direction measurement | Degrees |
+### Dataset License and Availability
 
-**Dataset limitation:** The source contains one turbine measurement stream and does not include a turbine ID column. Therefore, this project does not claim to compare multiple turbines. The theoretical power column retains its original source label; its unit interpretation should be confirmed before making direct unit-based comparisons.
+The original dataset is not included in this GitHub repository. Its redistribution license has not been independently verified. Users must obtain the dataset from its original source and review the applicable terms before using or redistributing it.
 
-## Implemented Requirements
+Place the downloaded `T1.csv` file inside:
 
-- Animated Sign Up, Sign In, and signed-out confirmation pages.
-- Flask-Login session authentication, Flask-SQLAlchemy, SQLite, and Flask-WTF CSRF protection.
-- Email validation, password confirmation, duplicate-account prevention, and Werkzeug password hashing.
-- Protected dashboard, results, methodology, analysis API, CSV export, static graph downloads, and animation downloads.
-- Separate pipeline functions for loading, standardization, cleaning, filtering, analysis, visualization, and export.
-- NumPy mean, median, sample standard deviation, variance, skewness, correlation, and IQR outlier assessment.
-- Quarterly time-period comparison using the available 2018 observations.
-- Cleaning summary with missing values, duplicates, invalid values, removed rows, and final row count.
-- Five Plotly visualizations displayed inside the protected dashboard.
-- Two playable Plotly animations with Play/Pause controls and self-contained HTML downloads.
-- Matplotlib PNG/PDF downloads for static graphs.
-- Date and wind-speed filtering, Results & Discussion page, Methodology page, and processed CSV export.
-- Original dataset is preserved and is not overwritten by the analysis pipeline.
+```text
+data/raw/T1.csv
+```
 
-## Installation and Setup
+The dataset is excluded from Git tracking to avoid redistributing the original data without confirming its license.
 
-### 1. Create and activate a virtual environment
+### Main Dataset Variables
 
-Open PowerShell in the project directory:
+| Column | Description |
+|---|---|
+| `Date/Time` | Recorded date and time of observation |
+| `LV ActivePower (kW)` | Actual active power generated by the turbine |
+| `Wind Speed (m/s)` | Recorded wind speed |
+| `Theoretical_Power_Curve (KWh)` | Theoretical power curve values using the original dataset column label |
+| `Wind Direction (°)` | Recorded wind direction |
+
+**Note:** The theoretical power column uses the original label `KWh`, while actual active power is labeled `kW`. Their units and interpretation should be verified before making direct numerical comparisons.
+
+The dataset represents one turbine data stream and does not contain a turbine identifier. Therefore, the application does not claim to perform comparisons among multiple turbines.
+
+## 3. Features and Implemented Requirements
+
+WINDMETRICS includes the following features:
+
+- User registration and authentication
+- Secure password hashing
+- Flask-WTF CSRF protection
+- Protected dashboard and analysis routes
+- Dataset loading and validation
+- Data cleaning and invalid-value reporting
+- Actual versus theoretical power analysis
+- Power curve deviation calculations
+- NumPy statistical calculations
+- Mean, median, standard deviation, and variance
+- Skewness and correlation analysis
+- Interquartile Range (IQR) outlier assessment
+- Quarterly performance comparisons
+- Interactive Plotly visualizations
+- Date and wind speed filtering
+- Run Analysis functionality
+- CSV export
+- PNG and PDF graph downloads
+- Playable Plotly animations with Play and Pause controls
+- Self-contained HTML animation downloads
+- Methodology and Results and Discussion pages
+- SQLite database for account and application records
+
+## 4. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Flask | Web application framework |
+| Pandas | Dataset processing and manipulation |
+| NumPy | Numerical and statistical calculations |
+| Plotly | Interactive charts and animations |
+| Flask-Login | User authentication |
+| Flask-WTF | Form handling and CSRF protection |
+| Flask-SQLAlchemy | Database integration |
+| SQLite | Local database storage |
+| HTML, CSS, JavaScript | Frontend development |
+| Pytest | Application testing |
+
+## 5. Installation and Setup
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- Python 3.10 or later
+- Git
+- Visual Studio Code
+
+### Step 1: Clone the Repository
+
+```powershell
+git clone https://github.com/CyrusBarrientos098/EDS_4184_Barrientos.git
+cd EDS_4184_Barrientos
+```
+
+### Step 2: Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 2. Install dependencies
+### Step 3: Install Dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+### Step 4: Configure Environment Variables
 
-Copy the example environment file:
+Create a local `.env` file by copying the example:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Open `.env`:
-
-```powershell
-notepad .env
-```
-
-Replace the placeholder `SECRET_KEY` with a randomly generated value. Generate one using:
+Generate a secure secret key:
 
 ```powershell
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Keep `.env` private and do not commit it to GitHub. The application can generate a temporary random key if one is omitted, but sessions and CSRF tokens will reset when the server restarts.
+Open `.env` and replace the placeholder `SECRET_KEY` value with the generated key.
 
-### 4. Add the dataset
+**Important:** Never upload or share your `.env` file or secret key.
 
-Place the downloaded `T1.csv` file in:
+### Step 5: Add the Dataset
 
-`data/raw/T1.csv`
+Download `T1.csv` from the original Kaggle dataset source and place it in:
 
-The CSV is excluded from this repository because its redistribution permission has not been established.
+```text
+data/raw/T1.csv
+```
 
-## Account Database and First Use
+Make sure the filename and folder structure match exactly.
 
-Run the application:
+### Step 6: Run the Application
 
 ```powershell
 python app.py
 ```
 
-The application automatically initializes an empty SQLite account database at `data/accounts.sqlite3` using `db.create_all()`. No account is seeded.
+Open the application in your browser:
 
-Open the application and visit `/auth/signup` to create an evaluation account. Sign in at `/auth/signin` afterward.
-
-All state-changing forms include CSRF tokens. Signing out uses a POST form rather than a GET link.
-
-## Running and Regenerating Analysis
-
-Start the application:
-
-```powershell
-python app.py
+```text
+http://127.0.0.1:5000/
 ```
 
-Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) and sign in.
+## 6. User Authentication
 
-Use **Run Analysis** to regenerate the filtered result set. The pipeline rereads `data/raw/T1.csv`, standardizes the data in memory, reports cleaning decisions, derives power deviation, computes statistical summaries, and renders the current charts and animations.
+WINDMETRICS requires users to register and sign in before accessing protected application features.
 
-The original CSV is never overwritten.
+**Sign Up:**
 
-### Available Downloads
+```text
+http://127.0.0.1:5000/auth/signup
+```
 
-- Static graphs in PNG and PDF formats.
-- Self-contained HTML animations with Play/Pause controls.
-- Processed CSV export.
+**Sign In:**
 
-The dashboard uses Plotly.js from its CDN for embedded charts. Downloaded animation HTML files include Plotly so they can be opened offline.
+```text
+http://127.0.0.1:5000/auth/login
+```
 
-## Statistical Methods
+The application uses Flask-Login for session management and securely hashes user passwords.
 
-The application uses the following methods:
+The SQLite account database is initialized automatically when the application starts. Local database files are excluded from the Git repository.
 
-- Descriptive statistics: count, mean, median, standard deviation, and variance.
-- Distribution analysis: skewness and data spread.
-- Outlier assessment: Interquartile Range (IQR).
-- Relationship analysis: correlation.
-- Group comparison: quarterly time-period analysis.
-- Power deviation analysis: comparison of actual and theoretical power values.
+## 7. Research and Statistical Methods
 
-## Tests
+The application uses statistical methods to examine differences between actual and theoretical wind turbine power output.
 
-Run the automated test suite:
+| Method | Purpose |
+|---|---|
+| Mean | Determines the average value |
+| Median | Identifies the middle value |
+| Standard Deviation | Measures data variability |
+| Variance | Measures the spread of values |
+| Skewness | Examines the distribution's asymmetry |
+| Correlation | Measures the relationship between variables |
+| IQR | Identifies potential statistical outliers |
+| Quarterly Comparison | Examines changes across the four quarters of 2018 |
+
+The application also calculates power curve deviation to help examine differences between actual and theoretical turbine performance.
+
+## 8. Data Visualization and Downloads
+
+The dashboard provides interactive visualizations for examining wind turbine performance.
+
+Available outputs include:
+
+- Interactive Plotly charts
+- Actual and theoretical power comparisons
+- Wind speed and power relationships
+- Power deviation analysis
+- Quarterly comparisons
+- Animated data visualizations
+- PNG graph downloads
+- PDF graph downloads
+- CSV analysis exports
+- Self-contained HTML animation downloads
+
+The application also includes filtering options to help users examine selected date ranges and wind speed conditions.
+
+## 9. Running the Analysis
+
+After signing in:
+
+1. Open the dashboard.
+2. Check the loaded dataset and data quality summary.
+3. Select the available date and wind speed filters.
+4. Click **Run Analysis** to process the selected data.
+5. Review the statistical summaries and visualizations.
+6. Open the Results and Discussion page to examine the findings.
+7. Download the available analysis results and visualizations.
+
+## 10. Testing
+
+The application uses Pytest for automated testing.
+
+Run the test suite using:
 
 ```powershell
 python -m pytest -q
 ```
 
-The test suite covers registration, duplicate accounts, email and password validation, login success and failure, CSRF rejection, POST logout, logout confirmation, protected routes, analysis API, filters, CSV export, PNG/PDF downloads, animation downloads, and dataset calculations.
-
-## Limitations
-
-- The dataset represents one turbine measurement stream; it cannot support multi-turbine comparisons.
-- The source does not provide a turbine ID column.
-- The original theoretical power column is labeled `KWh`; its unit interpretation should be verified before making direct comparisons with actual power in kW.
-- Missing timestamps and invalid observations may affect the analysis. The application reports its cleaning decisions rather than inventing replacement observations.
-- The findings describe the available dataset and should not be treated as a certified turbine performance assessment.
-- The raw dataset is not included in this repository because its redistribution permission has not been established.
-
-## Project Structure
+**Latest recorded local test result:**
 
 ```text
-WINDMETRICS/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .env.example
-├── .gitignore
-├── app/
-│   ├── __init__.py
-│   ├── auth.py
-│   ├── extensions.py
-│   ├── forms.py
-│   ├── models.py
-│   ├── routes.py
-│   ├── services/
-│   │   ├── __init__.py
-│   │   ├── analysis.py
-│   │   ├── database.py
-│   │   ├── pipeline.py
-│   │   └── visualizations.py
-│   ├── static/
-│   │   ├── css/styles.css
-│   │   └── js/dashboard.js
-│   └── templates/
-│       ├── auth/
-│       ├── base.html
-│       ├── dashboard.html
-│       ├── error.html
-│       ├── methodology.html
-│       └── results.html
-├── data/
-│   └── raw/
-│       └── T1.csv  (obtained separately; not committed)
-└── tests/
-    └── test_app.py
+8 passed, 1 warning
 ```
 
-## Author
+The tests cover important application functions, including authentication, CSRF validation, analysis routes, and application behavior.
 
-**CYRUS JUSTINE BARRIENTOS**  
-TUPM-26-4184  
-Computer Programming 1  
-Research Topic: REN-01 – Renewable Energy Systems
+The warning was related to Pytest's cache directory and did not indicate a failed test.
+
+## 11. Project Limitations
+
+The following limitations should be considered when interpreting the results:
+
+- The dataset represents one turbine data stream and does not provide a turbine identifier.
+- The dataset covers the year 2018 only.
+- The theoretical power column uses the original `KWh` label, which requires unit verification.
+- Potential data quality issues may affect statistical results.
+- Statistical outliers do not automatically indicate actual turbine faults.
+- The application is intended for academic research and educational analysis, not certified industrial performance assessment.
+- The original dataset is not included in the repository and must be obtained separately.
+
+## 12. Project Structure
+
+```text
+EDS_4184_Barrientos/
+│
+├── app/
+│   ├── __init__.py
+│   ├── extensions.py
+│   ├── models.py
+│   ├── routes/
+│   ├── services/
+│   │   └── pipeline.py
+│   ├── static/
+│   └── templates/
+│
+├── data/
+│   └── raw/
+│       └── T1.csv
+│
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+**Note:** The dataset, `.env` file, and local SQLite database files are excluded from the GitHub repository.
+
+## 13. Repository
+
+GitHub Repository:
+
+[https://github.com/CyrusBarrientos098/EDS_4184_Barrientos](https://github.com/CyrusBarrientos098/EDS_4184_Barrientos)
+
+---
+
+## 14. Author
+
+**CYRUS JUSTINE BARRIENTOS**
+
+Student ID: **TUPM-26-4184**
+
+Computer Programming 1 – Final Project
+
+Research Topic: **Statistical Analysis of Wind Turbine Power Curve Deviation Using SCADA Data**
+
+**WINDMETRICS – Renewable Energy Systems**
